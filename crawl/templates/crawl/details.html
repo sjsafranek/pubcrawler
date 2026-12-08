@@ -152,7 +152,11 @@
         </div>
     </div>
 
+    <!-- Leaflet -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Custom Leaflet Plugins -->
     <script src="https://cdn.jsdelivr.net/gh/sjsafranek/leaflet-custom-plugins@main/L.tileLayer.osm.js"></script>
@@ -287,6 +291,31 @@
                 this.map.on('locationerror', function (e) {
                     console.error('Geolocation error:', e.message);
                 });
+
+{% if user.is_authenticated %}
+                this.map.on('dblclick' function(event) {
+                    Swal.fire({
+                        title: "Create new pub",
+                        input: "text",
+                        showCancelButton: true,
+                        confirmButtonText: "Look up",
+                        showLoaderOnConfirm: true,
+                        allowOutsideClick: () => !Swal.isLoading(),
+                        preConfirm: async (name) => {
+                            console.log(name);
+                        }
+                    })
+                    .then(() => {
+                        if (result.isConfirmed) {
+                            Swal.fire({
+                                title: "Success"
+                            });
+                            self.renderPubLayer();
+                        }
+                    });
+
+                });
+{% endif %}
 
                 // Attach listeners
                 this.getMap().on('moveend zoomend resize', debounce(function(event) { self.renderPubLayer(); }, 1500));
