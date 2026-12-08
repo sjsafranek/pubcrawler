@@ -293,7 +293,7 @@
                 });
 
 {% if user.is_authenticated %}
-                this.map.on('dblclick' function(event) {
+                this.map.on('dblclick', function(event) {
                     Swal.fire({
                         title: "Create new pub",
                         input: "text",
