@@ -213,7 +213,6 @@
             });
         }
 
-
         L.icon.gps = L.divIcon({
             className: 'gps-marker', // Remove default wrapper styling
             html: '<div class="gps-pulse"></div><div class="gps-dot"></div>',
@@ -310,6 +309,7 @@
                 });
 
 {% if user.is_authenticated %}
+                // CREATE NEW PUB
                 this.map.on('dblclick', function(event) {
                     Swal.fire({
                         title: "Create new pub",
@@ -349,7 +349,6 @@
                             self.renderPubLayer();
                         }
                     });
-
                 });
 {% endif %}
 
@@ -412,6 +411,7 @@
                     'biergarten': '🍺',
                     'brewery': '🍺',
                     'restaurant': '🍽️'
+                    'default': '🍺'
                 }
 
                 // Initialize GeoJSON layer
@@ -423,7 +423,7 @@
                             color: '#000000',
                             weight: 2,
                             fillOpacity: 0.8, 
-                            iconText: textIcons[feature.properties.subtype], 
+                            iconText: textIcons[feature.properties.subtype] || textIcons.default, 
                             iconFont: 'bold 14px sans-serif',
                             pane: 'pubPane' 
                         });
