@@ -310,7 +310,7 @@
                                     "latitude": event.latlng.lat
                                 }
                             }
-                            const response = await fetch(url, {
+                            const response = await fetch("/api/v1/pubs", {
                                 method: "POST",
                                 headers: {
                                     "Content-Type": "application/json",
