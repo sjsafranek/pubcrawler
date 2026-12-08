@@ -223,7 +223,7 @@
                 this.map.on('locationfound', function (e) {
                     const radius = e.accuracy;
                     if (!self.layers.user) {
-                        self.layers.user = L.circle(e.latlng, radius).addTo(map);
+                        self.layers.user = L.circle(e.latlng, radius).addTo(self.map);
                     } else {
                         self.layers.user.setLatLng(e.latlng).setRadius(radius);
                     }
