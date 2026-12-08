@@ -1,3 +1,4 @@
+import json
 import logging
 
 from django.shortcuts import render
@@ -146,3 +147,19 @@ def search_pubs(request):
     api_response = buildSuccessResponse(layer=geojson)
     return JsonResponse(api_response)
 
+
+
+def create_pub(request):
+    if 'POST' == request.method:
+        data = json.loads(request.body)
+        name = data.get('params', {}).get('name')
+        longitude = data.get('params', {}).get('longitude')
+        latitude = data.get('params', {}).get('latitude')
+        pub = Pub.objects.create(
+            name = name,
+            latitude = latitude,
+            longitude = longitude
+        )
+        pub.save()
+        api_response = buildSuccessResponse()
+        return JsonResponse(api_response)
