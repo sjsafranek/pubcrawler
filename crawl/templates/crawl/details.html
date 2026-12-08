@@ -302,10 +302,28 @@
                         showLoaderOnConfirm: true,
                         allowOutsideClick: () => !Swal.isLoading(),
                         preConfirm: async (name) => {
-                            console.log(name);
+                            let payload = {
+                                "method": "create_pub",
+                                "params": {
+                                    "name": name,
+                                    "longitude": event.latlng.lng,
+                                    "latitude": event.latlng.lat
+                                }
+                            }
+                            const response = await fetch(url, {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                },
+                                body: JSON.stringify(payload),
+                            });
+                            if (!response.ok) return Swal.showValidationMessage(`
+                                ${JSON.stringify(await response.json())}
+                            `);
+                            return response.json();
                         }
                     })
-                    .then(() => {
+                    .then((result) => {
                         if (result.isConfirmed) {
                             Swal.fire({
                                 title: "Success"
