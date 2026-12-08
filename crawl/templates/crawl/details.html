@@ -383,8 +383,10 @@
                 this.getApi()
                     .search(bounds)
                     .done(data => {
-                        let pubLayer = self._makePubLayer(data.data.layer);
-                        self.addLayer('pubs', pubLayer);
+                        if ('error' != data.status) {
+                            let pubLayer = self._makePubLayer(data.data.layer);
+                            self.addLayer('pubs', pubLayer);
+                        }
                     });
             }
 
