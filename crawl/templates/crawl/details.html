@@ -63,6 +63,52 @@
                 padding-bottom: 96px;
             }
 
+
+
+/* 1. Core Pulsing Marker Styles */
+.gps-marker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The solid inner blue dot */
+.gps-dot {
+    width: 14px;
+    height: 14px;
+    background-color: #007bff;
+    border: 2.5px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    position: absolute;
+    z-index: 2;
+}
+
+/* The pulsing outer aura */
+.gps-pulse {
+    width: 35px;
+    height: 35px;
+    background-color: rgba(0, 123, 255, 0.4);
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+    animation: pulse 2s ease-out infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% {
+        transform: scale(0.3);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+
+
         </style>
     {% endblock %}
 
@@ -147,6 +193,14 @@
         }
 
 
+        L.icon.gps = L.divIcon({
+            className: 'gps-marker', // Remove default wrapper styling
+            html: '<div class="gps-pulse"></div><div class="gps-dot"></div>',
+            iconSize: [35, 35],      // Container bounds
+            iconAnchor: [17.5, 17.5] // Center the anchor exactly
+        });
+
+
         /**
          * API 
          */
@@ -221,11 +275,13 @@
                 // this.map.locate({ setView: true, maxZoom: 16 });
                 this.map.locate({ setView: false });
                 this.map.on('locationfound', function (e) {
-                    const radius = e.accuracy;
-                    if (!self.layers.user) {
-                        self.layers.user = L.circle(e.latlng, radius).addTo(self.map);
+                    const radius = e.accuracy / 2;
+                    if (!self.layers.user_location) {
+                        self.layers.user_location = L.marker(e.latlng, { icon: L.icon.gps }).addTo(self.map);
+                        self.layers.user_accuracy = L.circle(e.latlng, radius).addTo(self.map);
                     } else {
-                        self.layers.user.setLatLng(e.latlng).setRadius(radius);
+                        self.layers.user_location.setLatLng(e.latlng);
+                        self.layers.user_accuracy.setLatLng(e.latlng).setRadius(radius);
                     }
                 });
                 this.map.on('locationerror', function (e) {
